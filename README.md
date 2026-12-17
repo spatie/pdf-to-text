@@ -54,7 +54,7 @@ yum install poppler-utils
 
 If you're on Windows you can download the [Xpdf command line tools](https://www.xpdfreader.com/download.html) and store its content at `C:\Program Files\xpdf-tools-win`.
 
-The path to the `php2text.exe` executable should be `C:\Program Files\xpdf-tools-win\bin64\pdftotext.exe`.
+The path to the `pdftotext.exe` executable should be `C:\Program Files\xpdf-tools-win\bin64\pdftotext.exe`.
 
 
 ## Installation
@@ -81,8 +81,8 @@ Or easier:
 echo Pdf::getText('book.pdf');
 ```
 
-By default the package will assume that the `pdftotext` command is located at `/usr/bin/pdftotext`.
-If it is located elsewhere pass its binary path to constructor
+By default the package looks for the `pdftotext` command at `/usr/bin/pdftotext`, `/usr/local/bin/pdftotext`, `/opt/homebrew/bin/pdftotext`, `/opt/local/bin/pdftotext` and, on Windows, `C:\Program Files\xpdf-tools-win\bin64\pdftotext.exe`.
+If none of them is executable a `BinaryNotFoundException` is thrown. If it is located elsewhere pass its binary path to constructor
 
 ```php
 $text = (new Pdf('/custom/path/to/pdftotext'))
